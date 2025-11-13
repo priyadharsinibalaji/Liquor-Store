@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Details - Liquor Store</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+        <!-- Icons and Fonts -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="Index.css">
+    <style>
+             
+        * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fff;
+  overflow-x: hidden;
+  min-height: 2000px;
+}
+
+#main img{
+    height: 490px;
+}
+
+/* ===== Banner Text ===== */
+.banner-texts {
+  position: absolute;
+  top: 50%;
+  color: #ffffff;
+  z-index: 10;
+  font-family: 'Playfair Display', serif;
+  margin-top: -80px;
+  text-align: center;
+  margin-left: 500px;
+
+
+}
+.banner-texts a{
+    text-decoration: none;
+    color: rgb(228, 226, 226);
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 30px;
+}
+.banner-texts a:hover{
+    cursor: pointer;
+    color: #db4804;
+}
+.banner-texts h1{
+    font-size: 75px;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+.footer-col p {
+    margin-top: 15px;
+
+}
+
+
+
+@media (max-width: 992px) {
+  #main img {
+    height: 350px;
+    object-fit: cover;
+    object-position: center top;
+  }
+  #blogs{
+    margin-top: -270px;
+  }
+  #blogbox p{
+    margin-top: 10px;
+  }
+  #blogbox a{
+    margin-top: 5px;
+  }
+}
+
+
+
+/* Billing Section */
+        .billing-section {
+            width: 70%;
+            margin: 80px auto;
+            margin-top: -30px;
+        }
+
+        .billing-section h2 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            font-size: 17px;
+            color: #000;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            height: 50px;
+            padding: 10px 15px;
+            border: 1px solid #e6e6e6;
+            background: #fff;
+            border-radius: 0;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            border-color: #c49b66;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+        }
+        /* Existing style already covers input, select, and textarea, but adding improved look here */
+
+select {
+            height: 50px;
+            padding: 10px 15px;
+
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  background-color: #fff;
+  color: #333;
+  appearance: none; /* removes default arrow for custom look */
+  background-image: linear-gradient(45deg, transparent 50%, #ff7300 50%), 
+                    linear-gradient(135deg, #ca7b05 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(1em + 2px), 
+                       calc(100% - 15px) calc(1em + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 25px;
+}
+
+select:hover {
+  border-color: #ff8800;
+}
+
+select:focus {
+  border-color: #ff8800;
+  box-shadow: 0 0 4px rgba(0,123,255,0.3);
+  outline: none;
+}
+
+/* Optional – make optgroups look neat */
+optgroup {
+  font-weight: 600;
+  color: #444;
+}
+
+option {
+  color: #333;
+  font-weight: 400;
+}
+.option-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: -48px;
+  margin-left: 200px;
+}
+
+.option-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 20px;
+  color: #444;
+}
+
+.option-group input[type="radio"] {
+  accent-color: #007bff; /* blue color for selected */
+  transform: scale(1.1);
+}
+#fulltotal {
+  display: flex;
+  justify-content: flex-start;
+  gap: 40px; /* space between both boxes */
+  flex-wrap: wrap; /* makes it responsive */
+  margin-left: 200px;
+
+}
+
+.total-box {
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+height: 420px;  
+}
+
+.total-box h2 {
+  margin-bottom: 30px;
+  color: #333;
+  font-weight: 600;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 30px;
+}
+.total-row span{
+    margin-right: 60px;
+}
+
+.line {
+  border-top: 1px solid #ccc;
+  margin: 15px 0;
+  margin-bottom: 30px;
+}
+
+.total-final {
+  font-weight: bold;
+  color: #111;
+  font-size: 18px;
+}
+
+.total-final span {
+  color: #007bff;
+}
+
+/* 📱 Responsive for mobile */
+@media (max-width: 768px) {
+  #fulltotal {
+    flex-direction: column;
+    align-items: center;
+    margin-left: 0;
+  }
+}
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* space between each line */
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.payment-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 30px;
+}
+
+.payment-options input[type="radio"],
+.payment-options input[type="checkbox"] {
+  accent-color: #007bff; /* blue selection color */
+  transform: scale(1.1);
+}
+.payment-options button{
+    height: 60px;
+    width: 80%;
+    background-color: #a73704;
+    border: none;
+    color: white;
+    font-size: 18px;
+    margin-left: 40px;
+    margin-bottom: 20px;
+}
+.footer-col ul{
+    margin-top: 20px;
+}
+ /* Responsive for mobile  */
+@media (max-width: 768px) {
+    .banner-texts{
+        margin-left: 50px;
+        position: absolute;
+        margin-top: -220px;
+    }
+    .billing-section{
+        margin-top: -280px;
+    }
+    .option-group{
+        margin-left: 20px;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+        <!-- Header -->
+<div id="header">
+  <div id="header-left">
+    <i class="bi bi-telephone-fill"></i><span>+00 1234 567</span>
+    <i class="bi bi-envelope-fill"></i><span>yourmail@gmail.com</span>
+  </div>
+  <div id="header-right">
+    <i class="bi bi-facebook"></i>
+    <i class="bi bi-twitter"></i>
+    <i class="bi bi-whatsapp"></i>
+    <i class="bi bi-instagram"></i>
+    <h3>SIGN UP</h3>
+    <h3>LOG IN</h3>
+  </div>
+</div>
+
+<!-- Navbar -->
+<div id="navbar-container">
+  <div id="store-text">LIQUOR <span>STORE</span></div>
+  
+  <!-- Mobile Cart Icon with Dropdown -->
+  <div class="mobile-cart-dropdown">
+    <div class="mobile-cart-icon">
+      <a href="mycards.html" id="mobile-cart-icon">
+        <i class="bi bi-bag-heart-fill"></i>
+        <span class="cart-count">3</span>
+      </a>
+    </div>
+    <div class="mobile-cart-dropdown-content" id="mobile-cart-dropdown">
+      <div class="cart-item">
+        <img src="Images/bacardi151.jpg" alt="Bacardi">
+        <div class="cart-item-details">
+          <h5>Bacardi 151</h5>
+          <p>$25.99</p>
+          <span>Quantity: 01</span>
+        </div>
+      </div>
+      <div class="cart-item">
+        <img src="Images/jem.jpg" alt="Jim Beam">
+        <div class="cart-item-details">
+          <h5>Jim Beam Kentucky Straight</h5>
+          <p>$30.89</p>
+          <span>Quantity: 02</span>
+        </div>
+      </div>
+      <div class="cart-item">
+        <img src="Images/Citadelle.jpg" alt="Citadelle">
+        <div class="cart-item-details">
+          <h5>Citadelle</h5>
+          <p>$22.50</p>
+          <span>Quantity: 01</span>
+        </div>
+      </div>
+      <a href="mycards.html" class="view-all" style="color: #8B0000;">VIEW ALL</a>
+    </div>
+  </div>
+  
+  <!-- Hamburger Menu Icon -->
+  <div class="hamburger-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  
+  <!-- Regular Navbar (for larger screens) -->
+  <div id="navbar">
+    <a href="Index.html" class="active">HOME</a>
+    <a href="About.html">ABOUT</a>
+    <div class="dropdown">
+      <a href="Product.html" id="product-link">PRODUCTS <i class="bi bi-caret-down-fill"></i></a>
+      <div class="dropdown-content" id="product-dropdown">
+        <a href="Product.html" style="color: black;padding: 15px 20px;">Product</a>
+        <a href="Single pro.html" style="color: black;padding: 15px 20px;" >Single Product</a>
+        <a href="mycards.html" style="color: black;padding: 15px 20px;">Cart</a>
+        <a href="checkout.html" style="color: black;padding: 15px 20px;">Checkout</a>
+      </div>
+    </div>
+    <a href="Blog.html">BLOG</a>
+    <a href="Contact.html">CONTACT</a>
+
+    <!-- Cart Icon Dropdown -->
+    <div class="cart-dropdown">
+      <div class="cart-icon-wrapper">
+        <a href="mycards.html" id="cart-icon">
+          <i class="bi bi-bag-heart-fill"></i>
+          <span class="cart-count">3</span>
+        </a>
+      </div>
+      <div class="cart-dropdown-content" id="cart-dropdown">
+        <div class="cart-item">
+          <img src="Images/bacardi151.jpg" alt="Bacardi">
+          <div class="cart-item-details">
+            <h5>Bacardi 151</h5>
+            <p>$25.99</p>
+            <span>Quantity: 01</span>
+          </div>
+        </div>
+        <div class="cart-item">
+          <img src="Images/jem.jpg" alt="Jim Beam">
+          <div class="cart-item-details">
+            <h5>Jim Beam Kentucky Straight</h5>
+            <p>$30.89</p>
+            <span>Quantity: 02</span>
+          </div>
+        </div>
+        <div class="cart-item">
+          <img src="Images/Citadelle.jpg" alt="Citadelle">
+          <div class="cart-item-details">
+            <h5>Citadelle</h5>
+            <p>$22.50</p>
+            <span>Quantity: 01</span>
+          </div>
+        </div>
+        <a href="mycards.html" class="view-all" style="color: #8B0000;">VIEW ALL</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Banner -->
+<div id="main">
+  <img src="Images/Homebg1.jpg" alt="Liquor Store Image">
+</div>
+
+<!-- Banner Text -->
+<div class="banner-texts">
+
+    <a href="Index.html">HOME<i class="bi bi-chevron-right"></i></a>
+    <a href="checkout.html">CHECKOUT <i class="bi bi-chevron-right"></i></a>
+    <h1>Checkout</h1>
+
+
+</div>
+
+
+
+<!-- Mobile Menu (Without Cart Items) -->
+<div class="mobile-menu">
+  <a href="Index.html" class="active">HOME</a>
+  <a href="About.html">ABOUT</a>
+  
+  <div class="mobile-dropdown">
+    <a href="Product.html" class="mobile-dropdown-toggle">
+      PRODUCTS <i class="bi bi-caret-down-fill"></i>
+    </a>
+    <div class="mobile-dropdown-content">
+      <a href="Product.html">Product</a>
+      <a href="Single pro.html">Single Product</a>
+      <a href="mycards.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+    </div>
+  </div>
+  
+  <a href="Blog.html">BLOG</a>
+  <a href="Contact.html">CONTACT</a>
+</div>
+
+<!-- Overlay for mobile menu -->
+<div class="overlay"></div>
+
+<!-- billing -->
+<div class="billing-section">
+        <h2>Billing Details</h2>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text">
+            </div>
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text">
+            </div>
+        </div>
+<div class="form-group full-width">
+  <label for="state">State / Country</label>
+  <select id="state" required>
+    <option value="">Select your state or country</option>
+    <optgroup label="India">
+      <option value="TN">Tamil Nadu</option>
+      <option value="KL">Kerala</option>
+      <option value="KA">Karnataka</option>
+      <option value="MH">Maharashtra</option>
+      <option value="DL">Delhi</option>
+    </optgroup>
+    <optgroup label="Other Countries">
+      <option value="FR">France</option>
+      <option value="US">United States</option>
+      <option value="UK">United Kingdom</option>
+      <option value="DE">Germany</option>
+      <option value="JP">Japan</option>
+    </optgroup>
+  </select>
+</div>
+
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Street Address</label>
+                <input type="text" placeholder="House number and street name">
+            </div>
+            <div class="form-group">
+                <label>Apartment, suite, unit etc: (optional)</label>
+                <input type="text" placeholder="Optional">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Town / City</label>
+                <input type="text">
+            </div>
+            <div class="form-group">
+                <label>Postcode / ZIP *</label>
+                <input type="text">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email">
+            </div>
+        </div>
+</div>
+
+
+<div class="form-group full">
+  <div class="option-group">
+    <label><input type="radio" name="accountOption" value="create"> Create an account?</label>
+    <label><input type="radio" name="accountOption" value="ship"> Ship to different address</label>
+  </div>
+</div>
+
+
+<div id="fulltotal">
+  <div class="total-box">
+    <h2>Cart Total</h2>
+    <div class="total-row">
+      <p>Subtotal</p>
+      <span>$20.60</span>
+    </div>
+    <div class="total-row">
+      <p>Delivery</p>
+      <span>$5.00</span>
+    </div>
+    <div class="total-row">
+      <p>Discount</p>
+      <span>-$2.00</span>
+    </div>
+    <div class="line"></div>
+    <div class="total-row total-final">
+      <p>TOTAL</p>
+      <span>$23.60</span>
+    </div>
+  </div>
+<div class="total-box">
+  <h2>Payment Method</h2>
+
+  <div class="payment-options">
+    <label><input type="radio" name="payment" value="bank"> Direct Bank Transfer</label>
+    <label><input type="radio" name="payment" value="check"> Check Payment</label>
+    <label><input type="radio" name="payment" value="paypal"> Paypal</label>
+    <label><input type="checkbox" name="terms" required> I have read and accept the terms and conditions</label>
+    <button>Place On Order</button>
+  </div>
+
+</div>
+</div>
+
+<!-- Footer -->
+  <footer style="margin-top: 60px;">
+    <div class="footer-container">
+
+      <div class="footer-col footer-about" data-aos="fade-right">
+        <h5>LIQUOR <span style="color:#747474;">STORE</span></h5>
+        <p>Far far away, behind the word <br> mountains, far from <br> the countries.</p>
+        <div class="social-icons">
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col" data-aos="fade-up">
+        <h4>My Accounts</h4>
+        <ul>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> My Account</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Register</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Log In</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> My Order</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> About Us</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Catalog</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+        <h4>Quick Link</h4>
+        <ul>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> New User</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Help Center</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Report Spam</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> FAQ’s</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-info" data-aos="fade-left" data-aos-delay="300">
+        <h4>Have a Questions?</h4>
+        <p><i class="bi bi-geo-alt-fill"></i>203 Fake St. Mountain View, San Francisco, California, USA</p>
+        <p><i class="bi bi-telephone-fill"></i> +2 392 3929 210</p>
+        <p><i class="bi bi-envelope-fill"></i> info@yourdomain.com</p>
+      </div>
+
+    </div>
+
+    <div class="copyright" >
+      <p>Copyright ©2025 All rights reserved | This template is made with
+      <i class="bi bi-heart-fill" style="color:#ff6b3d;"></i> by 
+      Colorlib.com</p>
+    </div>
+  </footer>
+
+
+    
+
+
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 1200,
+});
+</script>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+            <!-- Icons and Fonts -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="Index.css">
+    <style>
+                * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #fff;
+  overflow-x: hidden;
+  min-height: 2000px;
+}
+
+#main img{
+    height: 490px;
+}
+
+/* ===== Banner Text ===== */
+.banner-texts {
+  position: absolute;
+  top: 50%;
+  color: #ffffff;
+  z-index: 10;
+  font-family: 'Playfair Display', serif;
+  margin-top: -80px;
+  text-align: center;
+  margin-left: 520px;
+
+
+}
+.banner-texts a{
+    text-decoration: none;
+    color: rgb(228, 226, 226);
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 30px;
+}
+.banner-texts a:hover{
+    cursor: pointer;
+    color: #db4804;
+}
+.banner-texts h1{
+    font-size: 75px;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+
+  #selectlist select {
+    border-radius: 6px;
+    /* border: 2px solid #000000; */
+    font-size: 16px;
+    background-color: transparent;
+    width: 250px;
+    height: 40px;
+    color: #616161;
+    font-weight: bold;
+    margin-left: 730px;
+    position: absolute;
+    margin-top: -30px;
+    border: none;
+  }
+
+  #selectlist select:hover {
+    border-color: #555;
+  }
+
+  #selectlist p {
+    font-weight: bold;
+    margin-bottom: 5px;
+    margin-left: 90px;
+    font-size: 22px;
+    color: #353434;
+  }
+
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 4 columns per row */
+
+  width: 90%;
+  margin: 0 auto; /* center the container */
+  padding: 20px 0;
+}
+
+.product {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto; /* center each product in its grid cell */
+
+  
+}
+
+@media (max-width: 1200px) {
+  .product-container {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for medium screens */
+  }
+}
+
+@media (max-width: 992px) {
+  .product-container {
+    grid-template-columns: repeat(2, 1fr); /* tablet – 2 columns */
+  }
+}
+
+@media (max-width: 576px) {
+  .product-container {
+    grid-template-columns: 1fr; /* mobile – 1 column */
+  }
+  .banner-texts{
+    margin-left: 30px;
+    position: absolute;
+    margin-top: -170px;
+  }
+}
+ /* Product Grid */
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns per row */
+            gap: 5px; /* space between cards */
+            width: 90%;
+            margin: 0 auto; /* center the container */
+            padding: 20px 0;
+            margin-left: -50px;
+        }
+
+        .product {
+            /* background: #fff; */
+            border-radius: 8px;
+            overflow: hidden;
+            /* box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+/* FIX SELECT DROPDOWN OVERLAP */
+#selectlist {
+    position: relative;
+    z-index: 9999;
+}
+
+
+#selectlist select {
+    position: relative;
+    z-index: 9999;
+    background: white; /* optional – dropdown visible */
+}
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0px;
+    width: 70%;
+    margin: 0 auto;
+    padding: 20px 0;
+    margin-left: 50px;
+}
+
+@media (max-width: 1200px) {
+  .product-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .product-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* -------- Tablet (2 columns) -------- */
+@media (max-width: 992px) {
+  .product-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+}
+
+/* -------- Mobile (1 column + big gap) -------- */
+@media (max-width: 576px) {
+  .product-container {
+    grid-template-columns: 1fr;
+    gap: 40px;  /* mobile gap */
+    width: 95%;
+    margin-left: 20px;
+  }
+  #selectlist p{
+    margin-top: -150px;
+    position: absolute;
+  }
+  #selectlist select {
+    position: relative;
+    z-index: 9999;
+    background: white; /* optional – dropdown visible */
+    margin-left: 70px;
+    margin-top: -80px;
+    position: absolute;
+}
+}
+
+
+#protypes i{
+  margin-left: 15px;
+}
+#protypes p{
+    border-bottom: 2px solid black;
+    padding-bottom: 15px;
+    display: inline-block;
+}
+#protypes {
+  width: 300px;  /* optional – neat box size */
+  margin-left: 1000px; /* need ah adjust pannalaam */
+  margin-top: -2000px;
+}
+
+#protypes h1 {
+  margin-bottom: 15px;
+  font-size: 19px;
+}
+
+#protypes p {
+  border-bottom: 1px solid #ccc;
+  padding: 12px 0;
+  margin: 0;
+  font-size: 16px;
+  display: flex;              /* Text → icon alignment */
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: #555;
+}
+#protypes p:hover{
+  cursor: pointer;
+  color: #db4804;
+}
+#recblog{
+  margin-left: 1000px;
+}
+#recblog h1{
+  margin-top: 30px;
+  font-size: 20px;
+}
+#recblog img{
+  height: 80px;
+  width: 70px;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+#recblog p{
+  margin-top: -90px;
+  margin-left: 90px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+#iconss {
+  margin-top: 10px;
+  position: relative;
+  font-size: 13px;
+  color: #555;
+  margin-left: 90px;
+}
+/* Tablet */
+@media (max-width: 992px) {
+   #protypes,
+  #recblog {
+    width: 100%;
+    margin: 40px auto;
+    margin-left: 30px;
+  }
+#protypes i{
+margin-right: 10px;
+
+}
+
+#protypes p {
+  border-bottom: 1px solid #ccc;
+  padding: 12px 0;
+  margin: 0;
+  font-size: 16px;
+  display: flex;              /* Text → icon alignment */
+  justify-content: space-between;
+  align-items: center;
+  width: 80%;
+  color: #555;
+}
+  #recblog img {
+    width: 80px;
+    height: 80px;
+  }
+ 
+
+}
+footer{
+  margin-top: 1300px;
+}
+
+@media (max-width: 768px) {
+  footer {
+    margin-top: -50px;
+    margin-top: 50px;
+ 
+  }
+}
+.footer-col ul{
+  margin-top: 20px;
+}
+
+
+    </style>
+
+</head>
+<body>
+<!-- Header -->
+<div id="header">
+  <div id="header-left">
+    <i class="bi bi-telephone-fill"></i><span>+00 1234 567</span>
+    <i class="bi bi-envelope-fill"></i><span>yourmail@gmail.com</span>
+  </div>
+  <div id="header-right">
+    <i class="bi bi-facebook"></i>
+    <i class="bi bi-twitter"></i>
+    <i class="bi bi-whatsapp"></i>
+    <i class="bi bi-instagram"></i>
+    <h3>SIGN UP</h3>
+    <h3>LOG IN</h3>
+  </div>
+</div>
+
+<!-- Navbar -->
+<div id="navbar-container">
+<div id="store-text">LIQUOR <span>STORE</span></div>
+  
+  <!-- Mobile Cart Icon with Dropdown -->
+<div class="mobile-cart-dropdown">
+    <div class="mobile-cart-icon">
+      <a href="mycards.html" id="mobile-cart-icon">
+        <i class="bi bi-bag-heart-fill"></i>
+        <span class="cart-count">3</span>
+      </a>
+    </div>
+    <div class="mobile-cart-dropdown-content" id="mobile-cart-dropdown">
+      <div class="cart-item">
+        <img src="Images/bacardi151.jpg" alt="Bacardi">
+        <div class="cart-item-details">
+          <h5>Bacardi 151</h5>
+          <p>$25.99</p>
+          <span>Quantity: 01</span>
+        </div>
+      </div>
+      <div class="cart-item">
+        <img src="Images/jem.jpg" alt="Jim Beam">
+        <div class="cart-item-details">
+          <h5>Jim Beam Kentucky Straight</h5>
+          <p>$30.89</p>
+          <span>Quantity: 02</span>
+        </div>
+      </div>
+      <div class="cart-item">
+        <img src="Images/Citadelle.jpg" alt="Citadelle">
+        <div class="cart-item-details">
+          <h5>Citadelle</h5>
+          <p>$22.50</p>
+          <span>Quantity: 01</span>
+        </div>
+      </div>
+      <a href="mycards.html" class="view-all" style="color: #8B0000;">VIEW ALL</a>
+    </div>
+  </div>
+  
+  <!-- Hamburger Menu Icon -->
+  <div class="hamburger-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  
+  <!-- Regular Navbar (for larger screens) -->
+  <div id="navbar">
+    <a href="Index.html" class="active">HOME</a>
+    <a href="About.html">ABOUT</a>
+    <div class="dropdown">
+      <a href="Product.html" id="product-link">PRODUCTS <i class="bi bi-caret-down-fill"></i></a>
+      <div class="dropdown-content" id="product-dropdown">
+        <a href="Product.html" style="color: black;padding: 15px 20px;">Product</a>
+        <a href="Single pro.html" style="color: black;padding: 15px 20px;" >Single Product</a>
+        <a href="mycards.html" style="color: black;padding: 15px 20px;">Cart</a>
+        <a href="checkout.html" style="color: black;padding: 15px 20px;">Checkout</a>
+      </div>
+    </div>
+    <a href="Blog.html">BLOG</a>
+    <a href="Contact.html">CONTACT</a>
+
+    <!-- Cart Icon Dropdown -->
+    <div class="cart-dropdown">
+      <div class="cart-icon-wrapper">
+        <a href="mycards.html" id="cart-icon">
+          <i class="bi bi-bag-heart-fill"></i>
+          <span class="cart-count">3</span>
+        </a>
+      </div>
+      <div class="cart-dropdown-content" id="cart-dropdown">
+        <div class="cart-item">
+          <img src="Images/bacardi151.jpg" alt="Bacardi">
+          <div class="cart-item-details">
+            <h5>Bacardi 151</h5>
+            <p>$25.99</p>
+            <span>Quantity: 01</span>
+          </div>
+        </div>
+        <div class="cart-item">
+          <img src="Images/jem.jpg" alt="Jim Beam">
+          <div class="cart-item-details">
+            <h5>Jim Beam Kentucky Straight</h5>
+            <p>$30.89</p>
+            <span>Quantity: 02</span>
+          </div>
+        </div>
+        <div class="cart-item">
+          <img src="Images/Citadelle.jpg" alt="Citadelle">
+          <div class="cart-item-details">
+            <h5>Citadelle</h5>
+            <p>$22.50</p>
+            <span>Quantity: 01</span>
+          </div>
+        </div>
+        <a href="mycards.html" class="view-all" style="color: #8B0000;">VIEW ALL</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Banner -->
+<div id="main">
+  <img src="Images/Homebg1.jpg" alt="Liquor Store Image">
+</div>
+
+<!-- Banner Text -->
+<div class="banner-texts">
+
+    <a href="Index.html">HOME<i class="bi bi-chevron-right"></i></a>
+    <a href="Product.html">PRODUCTS <i class="bi bi-chevron-right"></i></a>
+    <h1>Products</h1>
+</div>
+
+
+
+
+<!-- Mobile Menu (Without Cart Items) -->
+<div class="mobile-menu">
+  <a href="Index.html" class="active">HOME</a>
+  <a href="About.html">ABOUT</a>
+  
+  <div class="mobile-dropdown">
+    <a href="Product.html" class="mobile-dropdown-toggle">
+      PRODUCTS <i class="bi bi-caret-down-fill"></i>
+    </a>
+    <div class="mobile-dropdown-content">
+      <a href="Product.html">Product</a>
+      <a href="Single pro.html">Single Product</a>
+      <a href="mycards.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+    </div>
+  </div>
+  
+  <a href="Blog.html">BLOG</a>
+  <a href="Contact.html">CONTACT</a>
+</div>
+
+<!-- Overlay for mobile menu -->
+<div class="overlay"></div>
+
+
+
+<div id="selectlist">
+  <p>Select Type of Products</p>
+  <select>
+    <option value="Nothing"><span style="    color: #aaaaaa;">Nothing Selected</span></option>
+    <option value="brandy">Brandy</option>
+    <option value="gin">Gin</option>
+    <option value="rum">Rum</option>
+    <option value="tequila">Tequila</option>
+    <option value="vodka">Vodka</option>
+    <option value="whiskey">Whiskey</option>
+  </select>
+</div>
+
+
+<!-- Variety -->
+
+
+  <div class="product-container" >
+    <!-- Product 1 -->
+    <div class="product" data-aos="fade-up-right" >
+      <div id="variety">
+        <img src="Images/bacardi 151s.jpg" alt="Bacardi">
+        <div class="icons">
+          <i class="bi bi-bag-heart"></i>
+          <i class="bi bi-heart"></i>
+          <i class="bi bi-eye"></i>
+        </div>
+      </div>
+      <div id="box">Sale</div>
+      <div id="varietyname">
+        <p>Brandy</p><br>
+        <p class="name">Bacardi 151</p>
+        <p class="price"><span>$69.00</span> $49.00</p>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product" data-aos="fade-up-left"  >
+      <div id="variety">
+        <img src="Images/jim been.jpg" alt="Whiskey">
+        <div class="icons">
+          <i class="bi bi-bag-heart"></i>
+          <i class="bi bi-heart"></i>
+          <i class="bi bi-eye"></i>
+        </div>
+      </div>
+      <div id="boxs">Best Seller</div>
+      <div id="varietyname">
+        <p>Gin</p><br>
+        <p class="name">Jim Beam Kentucky <br> Straight</p>
+        <p class="prices">$69.00</p>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product" data-aos="fade-up-right" >
+      <div id="variety">
+        <img src="Images/citadell.jpg" alt="Vodka">
+        <div class="icons">
+          <i class="bi bi-bag-heart"></i>
+          <i class="bi bi-heart"></i>
+          <i class="bi bi-eye"></i>
+        </div>
+      </div>
+      <div id="boxs1">New Arrival</div>
+      <div id="varietyname">
+        <p>Rum</p><br>
+        <p class="name">Citadelle</p>
+        <p class="prices">$69.00</p>
+      </div>
+    </div>
+
+ 
+  </div>
+
+
+    <div class="product-container" >
+
+           <!-- Product 4 -->
+    <div class="product" data-aos="fade-up-left">
+      <div id="variety">
+        <img src="Images/the glen lit.jpg" alt="Gin">
+        <div class="icons">
+          <i class="bi bi-bag-heart"></i>
+          <i class="bi bi-heart"></i>
+          <i class="bi bi-eye"></i>
+        </div>
+      </div><br>
+      <div id="varietyname">
+        <p>Rum</p><br>
+        <p class="name">The Glenlivet</p>
+        <p class="prices"> $69.00</p>
+      </div>
+    </div>
+    <!-- Product 5 -->
+    <div class="product" data-aos="fade-up-right">
+      <div id="variety">
+        <img src="Images/blacklabel.jpg" alt="Bacardi">
+        <div class="icons">
+          <i class="bi bi-bag-heart"></i>
+          <i class="bi bi-heart"></i>
+          <i class="bi bi-eye"></i>
+        </div>
+      </div>
+      <div id="varietyname">
+        <p>Whiskey</p><br>
+        <p class="name">Black Label</p>
+        <p class="prices">$69.00</p>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product" data-aos="fade-up-left" >
+      <div id="variety">
+        <img src="Images/mackalan.jpg" alt="Whiskey">
+        <div class="icons">
+          <i class="bi bi-bag-heart"></i>
+          <i class="bi bi-heart"></i>
+          <i class="bi bi-eye"></i>
+        </div>
+      </div>
+      <div id="varietyname">
+        <p>Tequila</p><br>
+        <p class="name">Macallan</p>
+        <p class="prices">$69.00</p>
+      </div>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="product" data-aos="fade-up-right"  >
+      <div id="variety">
+        <img src="Images/old mock.jpg" alt="Vodka">
+        <div class="icons">
+          <i class="bi bi-bag-heart"></i>
+          <i class="bi bi-heart"></i>
+          <i class="bi bi-eye"></i>
+        </div>
+      </div>
+      <div id="varietyname">
+        <p>Vodka</p><br>
+        <p class="name">Old Monk</p>
+        <p class="prices">$69.00</p>
+      </div>
+    </div>
+
+<!-- Product 8 -->
+<div class="product" data-aos="fade-up-left">
+  <div id="variety">
+    <img src="Images/Jameson .jpg" alt="Whiskey">
+    <div class="icons">
+      <i class="bi bi-bag-heart"></i>
+      <i class="bi bi-heart"></i>
+      <i class="bi bi-eye"></i>
+    </div>
+  </div>
+  <div id="varietyname">
+    <p>Whiskey</p><br>
+    <p class="name">Jameson Irish <br> Whiskey</p>
+    <p class="prices">$69.00</p>
+  </div>
+</div>
+
+
+<!-- Product 9 -->
+<div class="product" data-aos="fade-up-left">
+  <div id="variety">
+    <img src="Images/Screwball.jpg" alt="Whiskey">
+    <div class="icons">
+      <i class="bi bi-bag-heart"></i>
+      <i class="bi bi-heart"></i>
+      <i class="bi bi-eye"></i>
+    </div>
+  </div>
+  <div id="varietyname">
+    <p>Whiskey</p><br>
+    <p class="name">Screwball</p>
+    <p class="prices">$69.00</p>
+  </div>
+</div>
+
+    <!-- Product 10 -->
+    <div class="product" data-aos="fade-up-right" >
+      <div id="variety">
+        <img src="Images/Jack Daniels .jpg" alt="Vodka">
+        <div class="icons">
+          <i class="bi bi-bag-heart"></i>
+          <i class="bi bi-heart"></i>
+          <i class="bi bi-eye"></i>
+        </div>
+      </div>
+      <div id="varietyname">
+        <p>Whiskey</p><br>
+        <p class="name">Screwball</p>
+        <p class="prices">$69.00</p>
+      </div>
+    </div>
+
+<!-- Product 11 -->
+<div class="product" data-aos="fade-up-left">
+  <div id="variety">
+    <img src="Images/McClelland's .jpg" alt="Whiskey">
+    <div class="icons">
+      <i class="bi bi-bag-heart"></i>
+      <i class="bi bi-heart"></i>
+      <i class="bi bi-eye"></i>
+    </div>
+  </div>
+  <div id="varietyname">
+    <p>Whiskey</p><br>
+    <p class="name">McClelland's</p>
+    <p class="prices">$69.00</p>
+  </div>
+</div>
+
+
+<!-- Product 12 -->
+<div class="product" data-aos="fade-up-left">
+  <div id="variety">
+    <img src="Images/__Plantation _.jpg" alt="Whiskey">
+    <div class="icons">
+      <i class="bi bi-bag-heart"></i>
+      <i class="bi bi-heart"></i>
+      <i class="bi bi-eye"></i>
+    </div>
+  </div>
+  <div id="varietyname">
+    <p>Whiskey</p><br>
+    <p class="name">Plantation</p>
+    <p class="prices">$69.00</p>
+  </div>
+</div>
+
+  </div>
+
+  
+
+
+
+  <div id="protypes" >
+    <h1>Product Types</h1>
+    <p>Brandy <i class="bi bi-chevron-right"></i></p>
+    <p>Gin <i class="bi bi-chevron-right"></i></p>
+    <p>Rum<i class="bi bi-chevron-right"></i></p>
+    <p>Tequila <i class="bi bi-chevron-right"></i></p>
+    <p>Vokda <i class="bi bi-chevron-right"></i></p>
+    <p>Whiskey <i class="bi bi-chevron-right"></i></p>
+
+
+  </div>
+
+
+  <div id="recblog" >
+    <h1>Recent Blog</h1>
+    <img src="Images/blog.png" alt="">
+    <p>Even the all-powerful <br> pointing has no <br> control about the <br> blind texts.</p>
+    <div id="iconss">
+    <i class="bi bi-calendar3"></i> &nbsp; April 2025 &nbsp;<i class="bi bi-chat-fill"></i> 19</div>
+  </div>
+
+    <div id="recblog">
+    <img src="Images/blog2.png" alt="">
+    <p>Even the all-powerful <br> pointing has no <br> control about the <br> blind texts.</p>
+    <div id="iconss">
+    <i class="bi bi-calendar3"></i> &nbsp; April 2025 &nbsp;<i class="bi bi-chat-fill"></i> 19</div>
+  </div>
+
+    <div id="recblog">
+    <img src="Images/blog3.jpg" alt="">
+    <p>Even the all-powerful <br> pointing has no <br> control about the <br> blind texts.</p>
+    <div id="iconss">
+    <i class="bi bi-calendar3"></i> &nbsp; April 2025 &nbsp;<i class="bi bi-chat-fill"></i> 19</div>
+  </div>
+
+
+
+
+
+<!-- Footer -->
+   <footer>
+    <div class="footer-container">
+
+      <div class="footer-col footer-about" data-aos="fade-right">
+        <h5>LIQUOR <span style="color:#747474;">STORE</span></h5>
+        <p>Far far away, behind the word <br> mountains, far from <br> the countries.</p>
+        <div class="social-icons">
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col" data-aos="fade-up">
+        <h4>My Accounts</h4>
+        <ul>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> My Account</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Register</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Log In</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> My Order</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> About Us</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Catalog</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Contact Us</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+        <h4>Quick Link</h4>
+        <ul>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> New User</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Help Center</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> Report Spam</a></li>
+          <li><a href="#"><i class="bi bi-chevron-right"></i> FAQ’s</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col contact-info" data-aos="fade-left" data-aos-delay="300">
+        <h4>Have a Questions?</h4>
+        <p style="margin-top: 20px;"><i class="bi bi-geo-alt-fill"></i>203 Fake St. Mountain View, San Francisco, California, USA</p>
+        <p><i class="bi bi-telephone-fill"></i> +2 392 3929 210</p>
+        <p><i class="bi bi-envelope-fill"></i> info@yourdomain.com</p>
+      </div>
+
+    </div>
+
+    <div class="copyright" >
+      <p>Copyright ©2025 All rights reserved | This template is made with
+      <i class="bi bi-heart-fill" style="color:#ff6b3d;"></i> by 
+      Colorlib.com</p>
+    </div>
+  </footer>
+
+
+
+
+
+
+
+
+
+  
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration: 1200,
+});
+</script>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
